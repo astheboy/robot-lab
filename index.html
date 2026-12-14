@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>로봇 융합 기술 가상 실습실</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+</head>
+<body>
+  <div id="home">
+    <header class="home-head">
+      <div class="logo">🤖</div>
+      <div>
+        <h1>로봇 융합 기술 가상 실습실</h1>
+        <p>실과 7단원 · 로봇과 융합 기술 (106~119쪽)</p>
+      </div>
+    </header>
+    <div id="lessons"></div>
+    <p class="home-foot">로봇을 손으로 조종할 수는 없어요. 블록으로 명령을 내려야만 움직여요. 문제 상황을 읽고, 감지 → 판단 → 구동 순서를 생각하며 명령을 만들어 보세요.</p>
+  </div>
+
+  <div id="lab" hidden>
+    <header class="topbar">
+      <button id="back" class="ghost">← 미션 목록</button>
+      <div class="mtitle">
+        <div><span id="m-badge" class="badge"></span><b id="m-title"></b></div>
+        <div id="m-goal" class="goal"></div>
+      </div>
+      <div id="m-status"></div>
+      <button id="infoBtn" class="ghost">📋 문제 다시 보기</button>
+    </header>
+    <main>
+      <section id="viewWrap">
+        <div id="view"></div>
+        <div class="pills">
+          <div class="pill" data-p="sense"><b>감지</b><small></small></div>
+          <span class="arrow">→</span>
+          <div class="pill" data-p="think"><b>판단</b><small></small></div>
+          <span class="arrow">→</span>
+          <div class="pill" data-p="act"><b>구동</b><small></small></div>
+        </div>
+        <div id="sensors"></div>
+        <div id="log"></div>
+        <div id="events" hidden>
+          <button data-ev="clap">👏 손뼉 치기</button>
+          <button data-ev="pat">🤚 머리 쓰다듬기</button>
+        </div>
+        <div id="gesturePanel" hidden>
+          <div class="gp-head">
+            <b>경찰관 손동작</b>
+            <div class="seg"><button id="gmCam" class="on">🎥 카메라</button><button id="gmCard">🃏 카드</button></div>
+          </div>
+          <div id="camBox"><video id="cam" playsinline muted></video><div id="camMsg"></div></div>
+          <div id="cardBox" hidden>
+            <button data-g="THUMB">👍<span>엄지 위로</span></button>
+            <button data-g="FIST">✊<span>쥔손</span></button>
+            <button data-g="PALM">✋<span>편손</span></button>
+            <button data-g="NONE">🚫<span>손 내리기</span></button>
+          </div>
+          <div id="aiResult">AI 인식 결과: -</div>
+        </div>
+      </section>
+      <section id="side">
+        <div id="blockly"></div>
+        <div id="parts" hidden></div>
+      </section>
+    </main>
+    <footer class="controls">
+      <button id="runBtn" class="primary">▶ 실행</button>
+      <button id="stepBtn">⏭ 한 단계씩</button>
+      <button id="resetBtn">↺ 처음으로</button>
+      <span class="spacer"></span>
+      <button id="hintBtn">💡 힌트</button>
+    </footer>
+  </div>
+
+  <div id="modal" hidden><div class="card" id="modalCard"></div></div>
+  <div id="toast" hidden></div>
+  <div id="rotate">📱↻ 태블릿을 가로로 돌려 주세요</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
